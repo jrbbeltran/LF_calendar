@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events Calendar • La Familia MGMT Scholars</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+        }
+
+        .calendar-wrapper {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.08), 
+                       0 4px 6px -4px rgb(0 0 0 / 0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        .calendar-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .calendar-container iframe {
+            width: 100%;
+            border: none;
+            display: block;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        }
+
+        .event-pill {
+            background-color: #eff6ff;
+            color: #1e40af;
+            font-size: 0.75rem;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <!-- Top Navigation / Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo + Brand -->
+                <div class="flex items-center gap-x-4">
+                    <div class="w-10 h-10 bg-blue-900 rounded-2xl flex items-center justify-center shadow-sm">
+                        <span class="text-white font-bold text-2xl tracking-tighter">LF</span>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-xl tracking-tight text-slate-900">La Familia</div>
+                        <div class="text-[10px] text-slate-500 -mt-1 font-medium tracking-[1px]">MGMT SCHOLARS</div>
+                    </div>
+                </div>
+
+                <!-- Right side actions -->
+                <div class="flex items-center gap-x-3">
+                    <a href="https://www.lafamiliamgmtscholars.com" 
+                       class="hidden sm:flex items-center gap-x-2 px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <span>Back to Website</span>
+                    </a>
+                    
+                    <a href="#" 
+                       onclick="copySubscribeLink(); return false;"
+                       class="flex items-center gap-x-2 px-5 py-2.5 bg-blue-900 hover:bg-blue-800 active:bg-blue-950 transition-all text-white text-sm font-semibold rounded-2xl shadow-sm">
+                        <i class="fa-solid fa-plus text-xs"></i>
+                        <span class="hidden sm:inline">Subscribe to Calendar</span>
+                        <span class="sm:hidden">Subscribe</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="max-w-6xl mx-auto px-6 pt-10 pb-8">
+        <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-x-2 bg-blue-100 text-blue-700 px-4 py-1 rounded-full text-xs font-semibold tracking-wider mb-4">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>STAY CONNECTED</span>
+            </div>
+            
+            <h1 class="text-5xl font-semibold tracking-tighter text-slate-900 leading-none">Events Calendar</h1>
+            <p class="mt-4 text-xl text-slate-600 leading-relaxed">
+                Workshops, networking events, guest speakers, and important deadlines 
+                for La Familia MGMT Scholars.
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Calendar -->
+    <div class="max-w-6xl mx-auto px-6 pb-12">
+        <div class="calendar-wrapper">
+            
+            <!-- Calendar Header Bar -->
+            <div class="bg-white border-b px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <div class="flex items-center gap-x-2">
+                        <div class="w-3 h-3 rounded-full bg-blue-700"></div>
+                        <span class="font-semibold text-slate-800">La Familia MGMT Scholars</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-x-2">
+                    <a href="https://calendar.google.com/calendar/u/0/r?cid=YOUR_CALENDAR_ID_HERE" 
+                       target="_blank"
+                       class="flex items-center gap-x-2 px-4 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 rounded-xl transition-colors">
+                        <i class="fa-solid fa-external-link-alt text-xs"></i>
+                        <span class="hidden md:inline">Open in Google Calendar</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- The actual Google Calendar embed -->
+            <div class="calendar-container p-1 bg-white">
+                <!-- 
+                    =============================================
+                    REPLACE THE IFRAME BELOW WITH YOUR OWN EMBED CODE
+                    =============================================
+                    
+                    How to get it:
+                    1. Go to Google Calendar
+                    2. Click the gear icon → Settings
+                    3. Click on your calendar name on the left
+                    4. Scroll to "Integrate calendar"
+                    5. Click "Customize" 
+                    6. Adjust settings (recommended: hide title, set height to 700+, choose Agenda or Month view)
+                    7. Copy the iframe code and paste it below (replace everything inside the div)
+                -->
+                <iframe src="https://calendar.google.com/calendar/embed?height=720&wkst=1&ctz=America%2FChicago&showPrint=0&showTitle=0&mode=MONTH&src=bGFmYW1pbGlhc2Nob2xhcnNAZ21haWwuY29t&color=%23039be5" style="border:solid 1px #777" width="800" height="720" frameborder="0" scrolling="no"></iframe>
+            </div>
+        </div>
+
+        <!-- Helpful footer bar -->
+        <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-y-3 px-1 text-sm">
+            <div class="text-slate-500 text-sm flex items-center gap-x-2">
+                <i class="fa-regular fa-lightbulb text-amber-500"></i>
+                <span>Tip: Click any event for more details</span>
+            </div>
+            
+            <div>
+                <a href="#" 
+                   onclick="copySubscribeLink(); return false;"
+                   class="text-blue-700 hover:text-blue-800 font-medium flex items-center gap-x-1.5 text-sm">
+                    <span>Need these events in your own calendar?</span> 
+                    <span class="font-semibold">Subscribe →</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-y-4 text-sm">
+                <div class="text-slate-500">
+                    Have questions about an event? 
+                    <a href="mailto:info@lafamiliamgmtscholars.com" class="text-blue-700 hover:underline font-medium">Contact us</a>
+                </div>
+                <div class="text-xs text-slate-400">
+                    Hosted on GitHub Pages • Powered by Google Calendar
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script
+        function initTailwind() {
+            // You can customize colors here if needed
+        }
+
+        // Copy subscribe link to clipboard
+        function copySubscribeLink() {
+            const calendarId = 'YOUR_CALENDAR_ID_HERE'; // ← Replace with your actual calendar ID
+            const subscribeUrl = `https://calendar.google.com/calendar/u/0/r?cid=${calendarId}`;
+            
+            navigator.clipboard.writeText(subscribeUrl).then(() => {
+                // Show success message
+                const toast = document.createElement('div');
+                toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:white;padding:12px 24px;border-radius:9999px;font-size:14px;box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1);z-index:9999';
+                toast.innerHTML = `
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span>Link copied! Paste it in Google Calendar → Add calendar → From URL</span>
+                    </div>
+                `;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.transition = 'all 0.3s ease';
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 300);
+                }, 2800);
+            }).catch(() => {
+                // Fallback if clipboard API fails
+                prompt("Copy this link and add it in Google Calendar:", subscribeUrl);
+            });
+        }
+
+        // Initialize everything
+        function init() {
+            initTailwind();
+            
+            // Make iframe responsive on mobile
+            const iframe = document.querySelector('iframe');
+            if (iframe) {
+                function adjustHeight() {
+                    if (window.innerWidth < 640) {
+                        iframe.style.height = '600px';
+                    } else {
+                        iframe.style.height = '700px';
+                    }
+                }
+                
+                window.addEventListener('resize', adjustHeight);
+                adjustHeight();
+            }
+            
+            console.log('%c[La Familia Calendar] Simple styled iframe version loaded.', 'color:#64748b');
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
