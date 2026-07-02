@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events Calendar • LaFamilia MGMT Scholars</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .calendar-wrapper {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.08), 
+                       0 4px 6px -4px rgb(0 0 0 / 0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        .calendar-container iframe {
+            width: 100%;
+            border: none;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Clean Header (optimized for embedding) -->
+    <div class="max-w-6xl mx-auto px-6 pt-8 pb-4">
+        <div class="flex items-center gap-x-4">
+            <div class="w-10 h-10 bg-blue-900 rounded-2xl flex items-center justify-center shadow-sm">
+                <span class="text-white font-bold text-2xl tracking-tighter">LF</span>
+            </div>
+            <div>
+                <div class="font-semibold text-2xl tracking-tight text-slate-900">La Familia</div>
+                <div class="text-xs text-slate-500 -mt-1 font-medium tracking-[1px]">MGMT SCHOLARS</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Intro Section -->
+    <div class="max-w-6xl mx-auto px-6 pb-6">
+        <div class="max-w-2xl">
+            <h1 class="text-4xl font-semibold tracking-tighter text-slate-900">Events Calendar</h1>
+            <p class="mt-3 text-lg text-slate-600">
+                Workshops, networking events, guest speakers, and important deadlines.
+            </p>
+        </div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="max-w-6xl mx-auto px-6 pb-10">
+        <div class="calendar-wrapper">
+            
+            <!-- Calendar Top Bar -->
+            <div class="bg-white border-b px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-x-2">
+                    <div class="w-3 h-3 rounded-full bg-blue-700"></div>
+                    <span class="font-semibold text-slate-800">La Familia MGMT Scholars</span>
+                </div>
+                
+                <a href="https://calendar.google.com/calendar/u/0/r?cid=YOUR_CALENDAR_ID_HERE" 
+                   target="_blank"
+                   class="flex items-center gap-x-2 px-4 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 rounded-xl transition-colors">
+                    <i class="fa-solid fa-external-link-alt text-xs"></i>
+                    <span class="hidden sm:inline">Open in Google Calendar</span>
+                </a>
+            </div>
+
+            <!-- Google Calendar Embed -->
+            <div class="calendar-container p-1 bg-white">
+                <!-- 
+                    INSTRUCTIONS:
+                    1. Go to Google Calendar → Settings → Your calendar → Integrate calendar → Customize
+                    2. Recommended: Hide title, set height to 700+, choose view
+                    3. Copy the full <iframe> code and replace the one below
+                -->
+                <iframe src="https://calendar.google.com/calendar/embed?src=lafamiliascholars%40gmail.com&ctz=America%2FChicago" style="border: 0" width="800" height="600" frameborder="0" scrolling="no"></iframe>
+            </div>
+        </div>
+
+        <!-- Bottom helper text -->
+        <div class="mt-4 px-1 flex flex-col sm:flex-row items-center justify-between gap-y-2 text-sm">
+            <div class="text-slate-500 flex items-center gap-x-2 text-sm">
+                <i class="fa-regular fa-lightbulb text-amber-500"></i>
+                <span>Click any event for details</span>
+            </div>
+            
+            <a href="#" 
+               onclick="copySubscribeLink(); return false;"
+               class="text-blue-700 hover:text-blue-800 font-medium flex items-center gap-x-1.5 text-sm">
+                <span>Add to your own calendar</span>
+                <span class="font-semibold">Subscribe →</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function copySubscribeLink() {
+            const calendarId = 'YOUR_CALENDAR_ID_HERE'; // ← Replace with your Calendar ID
+            const subscribeUrl = `https://calendar.google.com/calendar/u/0/r?cid=${calendarId}`;
+            
+            navigator.clipboard.writeText(subscribeUrl).then(() => {
+                const toast = document.createElement('div');
+                toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:white;padding:12px 24px;border-radius:9999px;font-size:14px;box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1);z-index:9999';
+                toast.innerHTML = `
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span>Link copied! Add it in Google Calendar → From URL</span>
+                    </div>
+                `;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.transition = 'all 0.3s ease';
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 300);
+                }, 2600);
+            }).catch(() => {
+                prompt("Copy this link:", subscribeUrl);
+            });
+        }
+
+        // Make iframe height responsive
+        function makeResponsive() {
+            const iframe = document.querySelector('iframe');
+            if (!iframe) return;
+
+            function adjust() {
+                if (window.innerWidth < 640) {
+                    iframe.style.height = '580px';
+                } else {
+                    iframe.style.height = '700px';
+                }
+            }
+            
+            window.addEventListener('resize', adjust);
+            adjust();
+        }
+
+        window.onload = function() {
+            makeResponsive();
+        }
+    </script>
+</body>
+</html>
